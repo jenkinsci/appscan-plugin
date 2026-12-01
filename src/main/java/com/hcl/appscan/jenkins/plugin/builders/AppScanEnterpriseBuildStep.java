@@ -30,7 +30,6 @@ import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
 import org.kohsuke.stapler.interceptor.RequirePOST;
 
-import com.cloudbees.plugins.credentials.CredentialsProvider;
 import com.cloudbees.plugins.credentials.common.StandardUsernameListBoxModel;
 import com.hcl.appscan.jenkins.plugin.Messages;
 import com.hcl.appscan.jenkins.plugin.ScanFactory;
@@ -42,6 +41,7 @@ import com.hcl.appscan.jenkins.plugin.results.ResultsInspector;
 import com.hcl.appscan.jenkins.plugin.scanModes.ScanMode;
 import com.hcl.appscan.jenkins.plugin.scanModes.ScanModeConstants;
 import com.hcl.appscan.jenkins.plugin.scanModes.ScanModeFactory;
+import com.hcl.appscan.jenkins.plugin.scanners.ScanDescriptor;
 import com.hcl.appscan.jenkins.plugin.util.BuildVariableResolver;
 import com.hcl.appscan.jenkins.plugin.util.ScanProgress;
 import com.hcl.appscan.sdk.CoreConstants;
@@ -608,10 +608,7 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
     	public ListBoxModel doFillCredentialsItems(@QueryParameter String credentials, @AncestorInPath Item context) throws FormException {
     		StandardUsernameListBoxModel model = new StandardUsernameListBoxModel();
 
-    		if (context == null && !Jenkins.get().hasPermission(Jenkins.ADMINISTER)) {
-    			return model;
-    		} else if (!context.hasPermission(Item.EXTENDED_READ) &&
-    				!context.hasPermission(CredentialsProvider.USE_ITEM)) {
+			if (!ScanDescriptor.hasPermission(context)) {
     			return model;
     		}
 
@@ -682,10 +679,13 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 		@RequirePOST
 		public ListBoxModel doFillTestPolicyItems(@QueryParameter String credentials,
 				@AncestorInPath ItemGroup<?> context) throws FormException { // $NON-NLS-1$
+			ListBoxModel model = new ListBoxModel();
+			if (!ScanDescriptor.hasPermission(context)) {
+				return model;
+			}
 			IASEAuthenticationProvider authProvider = new ASEJenkinsAuthenticationProvider(credentials, context);
 			IComponent componentProvider = ConfigurationProviderFactory.getScanner("TestPolicies", authProvider);
 			Map<String, String> items = componentProvider.getComponents();
-			ListBoxModel model = new ListBoxModel();
 
 			// Add empty option as the default selection
 			model.add("", "");
@@ -721,10 +721,13 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 		@RequirePOST
 		public ListBoxModel doFillAgentItems(@QueryParameter String credentials,
 				@AncestorInPath ItemGroup<?> context) throws FormException { // $NON-NLS-1$
+			ListBoxModel model = new ListBoxModel();
+			if (!ScanDescriptor.hasPermission(context)) {
+				return model;
+			}
 			IASEAuthenticationProvider authProvider = new ASEJenkinsAuthenticationProvider(credentials, context);
 			IComponent componentProvider = ConfigurationProviderFactory.getScanner("Agent", authProvider);
 			Map<String, String> items = componentProvider.getComponents();
-			ListBoxModel model = new ListBoxModel();
 			model.add(""); //$NON-NLS-1$
 
 			if (items != null) {
@@ -750,6 +753,9 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 		@RequirePOST
 		public FormValidation doCheckCredentials(@QueryParameter String credentials,
 				@AncestorInPath ItemGroup<?> context) throws FormException {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			if (credentials.trim().equals("")) //$NON-NLS-1$
 				return FormValidation.errorWithMarkup(Messages.error_no_creds_ase("/credentials")); //$NON-NLS-1$
 
@@ -761,22 +767,34 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 		}
 
 		@RequirePOST
-		public FormValidation doCheckTemplate(@QueryParameter String template) {
+		public FormValidation doCheckTemplate(@QueryParameter String template, @AncestorInPath ItemGroup<?> context) {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			return FormValidation.validateRequired(template);
 		}
 		
 		@RequirePOST
-		public FormValidation doCheckFolder(@QueryParameter String folder) {
+		public FormValidation doCheckFolder(@QueryParameter String folder, @AncestorInPath ItemGroup<?> context) {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			return FormValidation.validateRequired(folder);
 		}
 		
 		@RequirePOST
-		public FormValidation doCheckTestPolicy(@QueryParameter String testPolicy) {
+		public FormValidation doCheckTestPolicy(@QueryParameter String testPolicy, @AncestorInPath ItemGroup<?> context) {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			return FormValidation.validateRequired(testPolicy);
 		}
 		
 		@RequirePOST
-		public FormValidation doCheckJobName(@QueryParameter String jobName) {
+		public FormValidation doCheckJobName(@QueryParameter String jobName, @AncestorInPath ItemGroup<?> context) {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			return FormValidation.validateRequired(jobName);
 		}
 
