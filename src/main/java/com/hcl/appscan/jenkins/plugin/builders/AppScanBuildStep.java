@@ -28,7 +28,6 @@ import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
 import org.kohsuke.stapler.interceptor.RequirePOST;
 
-import com.cloudbees.plugins.credentials.CredentialsProvider;
 import com.cloudbees.plugins.credentials.common.StandardUsernameListBoxModel;
 import com.hcl.appscan.jenkins.plugin.Messages;
 import com.hcl.appscan.jenkins.plugin.ScanFactory;
@@ -37,6 +36,7 @@ import com.hcl.appscan.jenkins.plugin.auth.ASoCCredentials;
 import com.hcl.appscan.jenkins.plugin.auth.JenkinsAuthenticationProvider;
 import com.hcl.appscan.jenkins.plugin.results.FailureCondition;
 import com.hcl.appscan.jenkins.plugin.results.ResultsInspector;
+import com.hcl.appscan.jenkins.plugin.scanners.ScanDescriptor;
 import com.hcl.appscan.jenkins.plugin.scanners.Scanner;
 import com.hcl.appscan.jenkins.plugin.scanners.ScannerFactory;
 import com.hcl.appscan.jenkins.plugin.util.BuildVariableResolver;
@@ -450,10 +450,7 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
     	public ListBoxModel doFillCredentialsItems(@QueryParameter String credentials, @AncestorInPath Item context) {
     		StandardUsernameListBoxModel model = new StandardUsernameListBoxModel();
 
-    		if (context == null && !Jenkins.get().hasPermission(Jenkins.ADMINISTER)) {
-    			return model;
-    		} else if (!context.hasPermission(Item.EXTENDED_READ) &&
-    				!context.hasPermission(CredentialsProvider.USE_ITEM)) {
+			if (!ScanDescriptor.hasPermission(context)) {
     			return model;
     		}
 
@@ -469,9 +466,12 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
     	
     	@RequirePOST
 		public ListBoxModel doFillApplicationItems(@QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+			ListBoxModel model = new ListBoxModel();
+			if (!ScanDescriptor.hasPermission(context)) {
+				return model;
+			}
     		IAuthenticationProvider authProvider = new JenkinsAuthenticationProvider(credentials, context);
     		Map<String, String> applications = new CloudApplicationProvider(authProvider).getApplications();
-    		ListBoxModel model = new ListBoxModel();
     		
     		if(applications != null) {
         		List<Entry<String , String>> list=sortApplications(applications.entrySet());
@@ -498,6 +498,9 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
     	
     	@RequirePOST
 		public FormValidation doCheckCredentials(@QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
     		if(credentials.trim().equals("")) //$NON-NLS-1$
     			return FormValidation.errorWithMarkup(Messages.error_no_creds("/credentials")); //$NON-NLS-1$
     		
@@ -510,6 +513,9 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
     	
     	@RequirePOST
 		public FormValidation doCheckApplication(@QueryParameter String application, @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
             IAuthenticationProvider authProvider = new JenkinsAuthenticationProvider(credentials, context);
             Map<String, String> applications = new CloudApplicationProvider(authProvider).getApplications();
             if((applications==null || applications.isEmpty()) && !credentials.equals("")){
@@ -521,6 +527,9 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
 
 	@RequirePOST
 	public FormValidation doCheckIntervention(@QueryParameter Boolean intervention,@QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+		if (!ScanDescriptor.hasPermission(context)) {
+			return FormValidation.ok();
+		}
 		JenkinsAuthenticationProvider checkAppScan360Connection = new JenkinsAuthenticationProvider(credentials,context);
 		if((intervention && checkAppScan360Connection.isAppScan360())){
 			return FormValidation.error(Messages.error_allow_intervention_ui());
@@ -529,4 +538,3 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
 	}
     }
 }
-

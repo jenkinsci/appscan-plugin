@@ -69,6 +69,7 @@ public class DynamicAnalyzer extends Scanner {
 		this(target, false, false, EMPTY, false, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY);
 	}
 
+
 	@Deprecated
 	public DynamicAnalyzer(String target, boolean hasOptions, boolean rescanDast, String scanId, boolean incrementalScan, String executionId, String presenceId, String scanFile, String scanType, String optimization, String extraField, String loginUser, String loginPassword, String trafficFile, String loginType) {
 		super(target, hasOptions, false, scanId);
@@ -370,9 +371,12 @@ public class DynamicAnalyzer extends Scanner {
 		}
 
 		public ListBoxModel doFillExecutionIdItems(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context, @QueryParameter String scanId) throws JSONException, FormException {
+			ListBoxModel model = new ListBoxModel();
+			if (!hasPermission(context)) {
+				return model;
+			}
 			IAuthenticationProvider authProvider = new JenkinsAuthenticationProvider(credentials, context);
 			JSONArray executionDetails = new CloudScanServiceProvider(authProvider).getBaseScanDetails(scanId);
-			ListBoxModel model = new ListBoxModel();
 			if(executionDetails != null) {
 				for(int i = 0; i < executionDetails.length(); i++) {
 					JSONObject value = executionDetails.getJSONObject(i);
@@ -384,15 +388,21 @@ public class DynamicAnalyzer extends Scanner {
 			return model;
 		}
 
-		public ListBoxModel doFillScanTypeItems() {
+		public ListBoxModel doFillScanTypeItems(@AncestorInPath ItemGroup<?> context) {
 			ListBoxModel model = new ListBoxModel();
+			if (!hasPermission(context)) {
+				return model;
+			}
 			model.add(Messages.option_staging(), STAGING);
 			model.add(Messages.option_production(), PRODUCTION);
 			return model;
 		}
 
-		public ListBoxModel doFillOptimizationItems() {
+		public ListBoxModel doFillOptimizationItems(@AncestorInPath ItemGroup<?> context) {
 			ListBoxModel model = new ListBoxModel();
+			if (!hasPermission(context)) {
+				return model;
+			}
 			model.add(Messages.option_fast(), FAST);
 			model.add(Messages.option_faster(), FASTER);
 			model.add(Messages.option_fastest(), FASTEST);
@@ -401,9 +411,12 @@ public class DynamicAnalyzer extends Scanner {
 		}
 
 		public ListBoxModel doFillPresenceIdItems(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException { //$NON-NLS-1$
+			ListBoxModel model = new ListBoxModel();
+			if (!hasPermission(context)) {
+				return model;
+			}
 			IAuthenticationProvider authProvider = new JenkinsAuthenticationProvider(credentials, context);
 			Map<String, String> presences = new CloudPresenceProvider(authProvider).getPresences();
-			ListBoxModel model = new ListBoxModel();
 			model.add(""); //$NON-NLS-1$
 
 			if (presences != null) {
@@ -427,13 +440,19 @@ public class DynamicAnalyzer extends Scanner {
 			return list;
 		}
 
-		public FormValidation doCheckScanFile(@QueryParameter String scanFile) {
+		public FormValidation doCheckScanFile(@QueryParameter String scanFile, @AncestorInPath ItemGroup<?> context) {
+			if (!hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			if (!scanFile.trim().equals(EMPTY) && !scanFile.endsWith(TEMPLATE_EXTENSION) && !scanFile.endsWith(TEMPLATE_EXTENSION2) && !scanFile.startsWith("${"))
 				return FormValidation.error(Messages.error_invalid_template_file());
 			return FormValidation.ok();
 		}
 
 		public FormValidation doCheckTarget(@QueryParameter String target,@RelativePath("..") @QueryParameter String credentials,@RelativePath("..") @QueryParameter String application, @AncestorInPath ItemGroup<?> context, @QueryParameter String presenceId, @QueryParameter boolean rescanDast) throws FormException {
+			if (!hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			JenkinsAuthenticationProvider authProvider = new JenkinsAuthenticationProvider(credentials, context);
 
 			// Check if the user has a valid entitlement
@@ -471,6 +490,9 @@ public class DynamicAnalyzer extends Scanner {
 		}
 
 		public FormValidation doCheckScanId(@QueryParameter String scanId, @RelativePath("..") @QueryParameter String application, @RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws JSONException, FormException {
+			if (!hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			JenkinsAuthenticationProvider provider = new JenkinsAuthenticationProvider(credentials, context);
             if(scanId!=null && !scanId.isEmpty()) {
 				JSONObject scanDetails = new CloudScanServiceProvider(provider).getScanDetails(DYNAMIC_ANALYZER, scanId);
@@ -480,6 +502,9 @@ public class DynamicAnalyzer extends Scanner {
 		}
 
 		public FormValidation doCheckExecutionId(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context, @QueryParameter String scanId) throws FormException {
+			if (!hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			IAuthenticationProvider authProvider = new JenkinsAuthenticationProvider(credentials, context);
 			JSONArray executionDetails = new CloudScanServiceProvider(authProvider).getBaseScanDetails(scanId);
 			if(executionDetails == null) {
@@ -490,6 +515,9 @@ public class DynamicAnalyzer extends Scanner {
 		}
 
 		public FormValidation doCheckPresenceId(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context, @QueryParameter String presenceId) throws FormException {
+			if (!hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			JenkinsAuthenticationProvider authProvider = new JenkinsAuthenticationProvider(credentials,context);
 			if(authProvider.isAppScan360()){
 				return FormValidation.error(Messages.error_presence_AppScan360());
@@ -497,15 +525,24 @@ public class DynamicAnalyzer extends Scanner {
 			return FormValidation.ok();
 		}
 
-		public FormValidation doCheckLoginUser(@QueryParameter String loginUser) {
+		public FormValidation doCheckLoginUser(@QueryParameter String loginUser, @AncestorInPath ItemGroup<?> context) {
+			if (!hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			return FormValidation.validateRequired(loginUser);
 		}
 
-		public FormValidation doCheckLoginPassword(@QueryParameter String loginPassword) {
+		public FormValidation doCheckLoginPassword(@QueryParameter String loginPassword, @AncestorInPath ItemGroup<?> context) {
+			if (!hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			return FormValidation.validateRequired(loginPassword);
 		}
 
-		public FormValidation doCheckTrafficFile(@QueryParameter String trafficFile) {
+		public FormValidation doCheckTrafficFile(@QueryParameter String trafficFile, @AncestorInPath ItemGroup<?> context) {
+			if (!hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			if (trafficFile.trim().equals(EMPTY))
 				return FormValidation.validateRequired(trafficFile);
 			if (!trafficFile.toLowerCase().endsWith(TEMPLATE_EXTENSION3) && !trafficFile.startsWith("${"))
@@ -514,4 +551,3 @@ public class DynamicAnalyzer extends Scanner {
 		}
 	}
 }
-

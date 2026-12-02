@@ -77,6 +77,9 @@ public class SoftwareCompositionAnalyzer extends Scanner {
         }
 
         public FormValidation doCheckScanId(@QueryParameter String scanId, @RelativePath("..") @QueryParameter String application, @RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws JSONException, FormException {
+            if (!hasPermission(context)) {
+                return FormValidation.ok();
+            }
             JenkinsAuthenticationProvider provider = new JenkinsAuthenticationProvider(credentials, context);
             if(scanId!=null && !scanId.isEmpty()) {
                 JSONObject scanDetails = new CloudScanServiceProvider(provider).getScanDetails(SOFTWARE_COMPOSITION_ANALYZER, scanId);
@@ -86,6 +89,9 @@ public class SoftwareCompositionAnalyzer extends Scanner {
         }
 
         public FormValidation doCheckTarget(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+            if (!hasPermission(context)) {
+                return FormValidation.ok();
+            }
             JenkinsAuthenticationProvider authProvider = new JenkinsAuthenticationProvider(credentials,context);
             if(!ServiceUtil.hasScaEntitlement(authProvider)) {
                 return FormValidation.error(Messages.error_active_subscription_validation_ui());
