@@ -9,13 +9,16 @@ import com.cloudbees.plugins.credentials.CredentialsDescriptor;
 import com.cloudbees.plugins.credentials.CredentialsScope;
 import com.cloudbees.plugins.credentials.impl.UsernamePasswordCredentialsImpl;
 import com.hcl.appscan.jenkins.plugin.Messages;
+import com.hcl.appscan.jenkins.plugin.scanners.ScanDescriptor;
 
 import hudson.Extension;
 import hudson.model.Descriptor;
+import hudson.model.ItemGroup;
 import hudson.util.FormValidation;
 import hudson.util.Secret;
 import java.util.List;
 import org.jenkinsci.Symbol;
+import org.kohsuke.stapler.AncestorInPath;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.QueryParameter;
 
@@ -74,7 +77,10 @@ public class ASECredentials extends UsernamePasswordCredentialsImpl{
 			return Messages.label_ase();
 		}
 		
-		public FormValidation doCheckUrl(@QueryParameter String url) {
+		public FormValidation doCheckUrl(@QueryParameter String url, @AncestorInPath ItemGroup<?> context) {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			return FormValidation.validateRequired(url);
 		}
 		
@@ -82,14 +88,20 @@ public class ASECredentials extends UsernamePasswordCredentialsImpl{
 			return "https://help.hcl-software.com/appscan/Enterprise/9.0.3/topics/t_appscan_enterprise_rest_APIs_list.html";
 		}
 
-		public FormValidation doCheckUsername(@QueryParameter String username) {
+		public FormValidation doCheckUsername(@QueryParameter String username, @AncestorInPath ItemGroup<?> context) {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			if(username.trim().equals("")) //$NON-NLS-1$
 				return FormValidation.errorWithMarkup(Messages.need_ase_api_doc(getApiDocUrl())); //$NON-NLS-1$
 			return FormValidation.ok();
 
 		}
 		
-		public FormValidation doCheckPassword(@QueryParameter String password) {
+		public FormValidation doCheckPassword(@QueryParameter String password, @AncestorInPath ItemGroup<?> context) {
+			if (!ScanDescriptor.hasPermission(context)) {
+				return FormValidation.ok();
+			}
 			return FormValidation.validateRequired(password);
 		}
 	}

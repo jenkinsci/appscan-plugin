@@ -1,5 +1,5 @@
 /**
- * @ Copyright HCL Technologies Ltd. 2025.
+ * @ Copyright HCL Technologies Ltd. 2025, 2026.
  * LICENSE: Apache License, Version 2.0 https://www.apache.org/licenses/LICENSE-2.0
  */
 
@@ -7,11 +7,14 @@
 package com.hcl.appscan.jenkins.plugin.scanModes;
 
 import com.hcl.appscan.jenkins.plugin.Messages;
+import com.hcl.appscan.jenkins.plugin.scanners.ScanDescriptor;
 import hudson.Extension;
 import hudson.Util;
+import hudson.model.ItemGroup;
 import hudson.util.FormValidation;
 import hudson.util.VariableResolver;
 import org.jenkinsci.Symbol;
+import org.kohsuke.stapler.AncestorInPath;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
@@ -114,7 +117,10 @@ public class PostmanCollection extends ScanMode {
             return POSTMAN_COLLECTION;
         }
 
-        public FormValidation doCheckAdditionalDomains(@QueryParameter String additionalDomains) {
+        public FormValidation doCheckAdditionalDomains(@QueryParameter String additionalDomains, @AncestorInPath ItemGroup<?> context) {
+            if (!ScanDescriptor.hasPermission(context)) {
+                return FormValidation.ok();
+            }
             return FormValidation.validateRequired(additionalDomains);
         }
 
@@ -128,19 +134,31 @@ public class PostmanCollection extends ScanMode {
             return required ? FormValidation.validateRequired(fileName) : FormValidation.ok();
         }
 
-        public FormValidation doCheckPostmanCollectionFile(@QueryParameter String postmanCollectionFile) {
+        public FormValidation doCheckPostmanCollectionFile(@QueryParameter String postmanCollectionFile, @AncestorInPath ItemGroup<?> context) {
+            if (!ScanDescriptor.hasPermission(context)) {
+                return FormValidation.ok();
+            }
             return validateFileExtension(postmanCollectionFile, ".json", true);
         }
 
-        public FormValidation doCheckEnvironmentalVariablesFile(@QueryParameter String environmentalVariablesFile) {
+        public FormValidation doCheckEnvironmentalVariablesFile(@QueryParameter String environmentalVariablesFile, @AncestorInPath ItemGroup<?> context) {
+            if (!ScanDescriptor.hasPermission(context)) {
+                return FormValidation.ok();
+            }
             return validateFileExtension(environmentalVariablesFile, ".json", false);
         }
 
-        public FormValidation doCheckGlobalVariablesFile(@QueryParameter String globalVariablesFile) {
+        public FormValidation doCheckGlobalVariablesFile(@QueryParameter String globalVariablesFile, @AncestorInPath ItemGroup<?> context) {
+            if (!ScanDescriptor.hasPermission(context)) {
+                return FormValidation.ok();
+            }
             return validateFileExtension(globalVariablesFile, ".json", false);
         }
 
-        public FormValidation doCheckAdditionalFiles(@QueryParameter String additionalFiles) {
+        public FormValidation doCheckAdditionalFiles(@QueryParameter String additionalFiles, @AncestorInPath ItemGroup<?> context) {
+            if (!ScanDescriptor.hasPermission(context)) {
+                return FormValidation.ok();
+            }
             return validateFileExtension(additionalFiles, ".zip", false);
         }
     }

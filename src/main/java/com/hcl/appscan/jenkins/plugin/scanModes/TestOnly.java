@@ -1,17 +1,20 @@
 /**
- * @ Copyright HCL Technologies Ltd. 2025.
+ * @ Copyright HCL Technologies Ltd. 2025, 2026.
  * LICENSE: Apache License, Version 2.0 https://www.apache.org/licenses/LICENSE-2.0
  */
 
 
 package com.hcl.appscan.jenkins.plugin.scanModes;
 
+import com.hcl.appscan.jenkins.plugin.scanners.ScanDescriptor;
 import hudson.Extension;
 import hudson.Util;
+import hudson.model.ItemGroup;
 import hudson.util.FormValidation;
 import hudson.util.Secret;
 import hudson.util.VariableResolver;
 import org.jenkinsci.Symbol;
+import org.kohsuke.stapler.AncestorInPath;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
@@ -109,7 +112,10 @@ public class TestOnly extends ScanMode {
             return TEST_ONLY;
         }
 
-        public FormValidation doCheckExploreDataTestScan(@QueryParameter String exploreDataTestScan) {
+        public FormValidation doCheckExploreDataTestScan(@QueryParameter String exploreDataTestScan, @AncestorInPath ItemGroup<?> context) {
+            if (!ScanDescriptor.hasPermission(context)) {
+                return FormValidation.ok();
+            }
             return FormValidation.validateRequired(exploreDataTestScan);
         }
     }
