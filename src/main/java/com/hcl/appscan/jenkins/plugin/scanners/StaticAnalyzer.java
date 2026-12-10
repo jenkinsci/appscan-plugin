@@ -18,7 +18,7 @@ import com.hcl.appscan.sdk.scan.CloudScanServiceProvider;
 import com.hcl.appscan.sdk.utils.ServiceUtil;
 import hudson.AbortException;
 import hudson.RelativePath;
-import hudson.model.ItemGroup;
+import hudson.model.Item;
 import org.apache.wink.json4j.JSONException;
 import org.apache.wink.json4j.JSONObject;
 import org.jenkinsci.Symbol;
@@ -257,7 +257,7 @@ public class StaticAnalyzer extends Scanner {
 			return "Static Analysis (SAST)";
 		}
 
-        public FormValidation doCheckScanId(@QueryParameter String scanId, @RelativePath("..") @QueryParameter String application, @RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+        public FormValidation doCheckScanId(@QueryParameter String scanId, @RelativePath("..") @QueryParameter String application, @RelativePath("..") @QueryParameter String credentials, @AncestorInPath Item context) throws FormException {
             if (!hasPermission(context)) {
                 return FormValidation.ok();
             }
@@ -291,7 +291,7 @@ public class StaticAnalyzer extends Scanner {
             return false;
         }
 
-        public FormValidation doCheckTarget(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+        public FormValidation doCheckTarget(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath Item context) throws FormException {
             if (!hasPermission(context)) {
                 return FormValidation.ok();
             }

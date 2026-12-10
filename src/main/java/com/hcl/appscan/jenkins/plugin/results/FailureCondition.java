@@ -9,7 +9,7 @@ package com.hcl.appscan.jenkins.plugin.results;
 import hudson.Extension;
 import hudson.model.AbstractDescribableImpl;
 import hudson.model.Descriptor;
-import hudson.model.ItemGroup;
+import hudson.model.Item;
 import hudson.util.FormValidation;
 import hudson.util.ListBoxModel;
 import com.hcl.appscan.jenkins.plugin.scanners.ScanDescriptor;
@@ -63,7 +63,7 @@ public class FailureCondition extends AbstractDescribableImpl<FailureCondition> 
 			return model;
 		}
 		
-		public FormValidation doCheckThreshold(@QueryParameter String threshold, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckThreshold(@QueryParameter String threshold, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}

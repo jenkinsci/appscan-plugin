@@ -66,7 +66,6 @@ import hudson.model.AbstractBuild;
 import hudson.model.AbstractProject;
 import hudson.model.BuildListener;
 import hudson.model.Item;
-import hudson.model.ItemGroup;
 import hudson.model.Items;
 import hudson.model.Result;
 import hudson.model.Run;
@@ -465,7 +464,7 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
     	}
     	
     	@RequirePOST
-		public ListBoxModel doFillApplicationItems(@QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+		public ListBoxModel doFillApplicationItems(@QueryParameter String credentials, @AncestorInPath Item context) throws FormException {
 			ListBoxModel model = new ListBoxModel();
 			if (!ScanDescriptor.hasPermission(context)) {
 				return model;
@@ -497,7 +496,7 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
     	}
     	
     	@RequirePOST
-		public FormValidation doCheckCredentials(@QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+		public FormValidation doCheckCredentials(@QueryParameter String credentials, @AncestorInPath Item context) throws FormException {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -512,7 +511,7 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
     	}
     	
     	@RequirePOST
-		public FormValidation doCheckApplication(@QueryParameter String application, @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+		public FormValidation doCheckApplication(@QueryParameter String application, @QueryParameter String credentials, @AncestorInPath Item context) throws FormException {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -526,7 +525,7 @@ public class AppScanBuildStep extends Builder implements SimpleBuildStep, Serial
     	}
 
 	@RequirePOST
-	public FormValidation doCheckIntervention(@QueryParameter Boolean intervention,@QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+	public FormValidation doCheckIntervention(@QueryParameter Boolean intervention,@QueryParameter String credentials, @AncestorInPath Item context) throws FormException {
 		if (!ScanDescriptor.hasPermission(context)) {
 			return FormValidation.ok();
 		}

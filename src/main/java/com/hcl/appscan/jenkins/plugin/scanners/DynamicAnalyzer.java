@@ -36,7 +36,6 @@ import hudson.AbortException;
 import hudson.Extension;
 import hudson.RelativePath;
 import hudson.Util;
-import hudson.model.ItemGroup;
 import hudson.util.FormValidation;
 import hudson.util.ListBoxModel;
 import hudson.util.Secret;
@@ -46,6 +45,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
+import hudson.model.Item;
 
 public class DynamicAnalyzer extends Scanner {
 
@@ -370,7 +370,7 @@ public class DynamicAnalyzer extends Scanner {
 			return "Dynamic Analysis (DAST)";
 		}
 
-		public ListBoxModel doFillExecutionIdItems(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context, @QueryParameter String scanId) throws JSONException, FormException {
+		public ListBoxModel doFillExecutionIdItems(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath Item context, @QueryParameter String scanId) throws JSONException, FormException {
 			ListBoxModel model = new ListBoxModel();
 			if (!hasPermission(context)) {
 				return model;
@@ -388,7 +388,7 @@ public class DynamicAnalyzer extends Scanner {
 			return model;
 		}
 
-		public ListBoxModel doFillScanTypeItems(@AncestorInPath ItemGroup<?> context) {
+		public ListBoxModel doFillScanTypeItems(@AncestorInPath Item context) {
 			ListBoxModel model = new ListBoxModel();
 			if (!hasPermission(context)) {
 				return model;
@@ -398,7 +398,7 @@ public class DynamicAnalyzer extends Scanner {
 			return model;
 		}
 
-		public ListBoxModel doFillOptimizationItems(@AncestorInPath ItemGroup<?> context) {
+		public ListBoxModel doFillOptimizationItems(@AncestorInPath Item context) {
 			ListBoxModel model = new ListBoxModel();
 			if (!hasPermission(context)) {
 				return model;
@@ -410,7 +410,7 @@ public class DynamicAnalyzer extends Scanner {
 			return model;
 		}
 
-		public ListBoxModel doFillPresenceIdItems(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException { //$NON-NLS-1$
+		public ListBoxModel doFillPresenceIdItems(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath Item context) throws FormException { //$NON-NLS-1$
 			ListBoxModel model = new ListBoxModel();
 			if (!hasPermission(context)) {
 				return model;
@@ -440,7 +440,7 @@ public class DynamicAnalyzer extends Scanner {
 			return list;
 		}
 
-		public FormValidation doCheckScanFile(@QueryParameter String scanFile, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckScanFile(@QueryParameter String scanFile, @AncestorInPath Item context) {
 			if (!hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -449,7 +449,7 @@ public class DynamicAnalyzer extends Scanner {
 			return FormValidation.ok();
 		}
 
-		public FormValidation doCheckTarget(@QueryParameter String target,@RelativePath("..") @QueryParameter String credentials,@RelativePath("..") @QueryParameter String application, @AncestorInPath ItemGroup<?> context, @QueryParameter String presenceId, @QueryParameter boolean rescanDast) throws FormException {
+		public FormValidation doCheckTarget(@QueryParameter String target,@RelativePath("..") @QueryParameter String credentials,@RelativePath("..") @QueryParameter String application, @AncestorInPath Item context, @QueryParameter String presenceId, @QueryParameter boolean rescanDast) throws FormException {
 			if (!hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -489,7 +489,7 @@ public class DynamicAnalyzer extends Scanner {
 			return FormValidation.validateRequired(target);
 		}
 
-		public FormValidation doCheckScanId(@QueryParameter String scanId, @RelativePath("..") @QueryParameter String application, @RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws JSONException, FormException {
+		public FormValidation doCheckScanId(@QueryParameter String scanId, @RelativePath("..") @QueryParameter String application, @RelativePath("..") @QueryParameter String credentials, @AncestorInPath Item context) throws JSONException, FormException {
 			if (!hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -501,7 +501,7 @@ public class DynamicAnalyzer extends Scanner {
 			return FormValidation.validateRequired(scanId);
 		}
 
-		public FormValidation doCheckExecutionId(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context, @QueryParameter String scanId) throws FormException {
+		public FormValidation doCheckExecutionId(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath Item context, @QueryParameter String scanId) throws FormException {
 			if (!hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -514,7 +514,7 @@ public class DynamicAnalyzer extends Scanner {
 			}
 		}
 
-		public FormValidation doCheckPresenceId(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context, @QueryParameter String presenceId) throws FormException {
+		public FormValidation doCheckPresenceId(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath Item context, @QueryParameter String presenceId) throws FormException {
 			if (!hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -525,21 +525,21 @@ public class DynamicAnalyzer extends Scanner {
 			return FormValidation.ok();
 		}
 
-		public FormValidation doCheckLoginUser(@QueryParameter String loginUser, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckLoginUser(@QueryParameter String loginUser, @AncestorInPath Item context) {
 			if (!hasPermission(context)) {
 				return FormValidation.ok();
 			}
 			return FormValidation.validateRequired(loginUser);
 		}
 
-		public FormValidation doCheckLoginPassword(@QueryParameter String loginPassword, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckLoginPassword(@QueryParameter String loginPassword, @AncestorInPath Item context) {
 			if (!hasPermission(context)) {
 				return FormValidation.ok();
 			}
 			return FormValidation.validateRequired(loginPassword);
 		}
 
-		public FormValidation doCheckTrafficFile(@QueryParameter String trafficFile, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckTrafficFile(@QueryParameter String trafficFile, @AncestorInPath Item context) {
 			if (!hasPermission(context)) {
 				return FormValidation.ok();
 			}

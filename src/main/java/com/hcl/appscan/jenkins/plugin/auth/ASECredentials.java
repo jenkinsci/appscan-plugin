@@ -13,7 +13,7 @@ import com.hcl.appscan.jenkins.plugin.scanners.ScanDescriptor;
 
 import hudson.Extension;
 import hudson.model.Descriptor;
-import hudson.model.ItemGroup;
+import hudson.model.Item;
 import hudson.util.FormValidation;
 import hudson.util.Secret;
 import java.util.List;
@@ -77,7 +77,7 @@ public class ASECredentials extends UsernamePasswordCredentialsImpl{
 			return Messages.label_ase();
 		}
 		
-		public FormValidation doCheckUrl(@QueryParameter String url, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckUrl(@QueryParameter String url, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -88,7 +88,7 @@ public class ASECredentials extends UsernamePasswordCredentialsImpl{
 			return "https://help.hcl-software.com/appscan/Enterprise/9.0.3/topics/t_appscan_enterprise_rest_APIs_list.html";
 		}
 
-		public FormValidation doCheckUsername(@QueryParameter String username, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckUsername(@QueryParameter String username, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -98,7 +98,7 @@ public class ASECredentials extends UsernamePasswordCredentialsImpl{
 
 		}
 		
-		public FormValidation doCheckPassword(@QueryParameter String password, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckPassword(@QueryParameter String password, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
