@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import hudson.model.Item;
 import org.apache.wink.json4j.JSONException;
 
 import com.cloudbees.plugins.credentials.CredentialsProvider;
@@ -34,16 +35,26 @@ public class ASEJenkinsAuthenticationProvider implements IASEAuthenticationProvi
 	transient private Boolean m_reloaded = null;
 
 	public ASEJenkinsAuthenticationProvider(String id, ItemGroup<?> context) throws FormException {
-        m_reloaded = true;
-		List<ASECredentials> credentialsList = CredentialsProvider.lookupCredentialsInItemGroup(ASECredentials.class, context,
-				null, Collections.<DomainRequirement>emptyList());
-		for(ASECredentials creds : credentialsList) {
-			if(creds.getId().equals(id)) {
+		List<ASECredentials> credentialsList = CredentialsProvider.lookupCredentialsInItemGroup(
+				ASECredentials.class, context, null, Collections.<DomainRequirement>emptyList());
+		selectCredentials(id, credentialsList);
+	}
+
+	public ASEJenkinsAuthenticationProvider(String id, Item context) throws FormException {
+		List<ASECredentials> credentialsList = CredentialsProvider.lookupCredentialsInItem(
+				ASECredentials.class, context, null, Collections.<DomainRequirement>emptyList());
+		selectCredentials(id, credentialsList);
+	}
+
+	private void selectCredentials(String id, List<ASECredentials> credentialsList) throws FormException {
+		m_reloaded = true;
+		for (ASECredentials creds : credentialsList) {
+			if (creds.getId().equals(id)) {
 				m_credentials = creds;
 				return;
 			}
 		}
-		m_credentials = new ASECredentials("", "", "", "",""); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$ //$NON-NLS-4$
+		m_credentials = new ASECredentials("", "", "", "", ""); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$ //$NON-NLS-4$
 	}
 
 	@Override

@@ -7,7 +7,7 @@ package com.hcl.appscan.jenkins.plugin.auth;
 
 import hudson.Extension;
 import hudson.model.Descriptor;
-import hudson.model.ItemGroup;
+import hudson.model.Item;
 import hudson.util.FormValidation;
 import hudson.util.Secret;
 
@@ -84,7 +84,7 @@ public class ASoCCredentials extends UsernamePasswordCredentialsImpl {
 			return SystemUtil.getDefaultServer() + CoreConstants.API_KEY_PATH;
 		}
 
-		public FormValidation doCheckUsername(@QueryParameter String username, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckUsername(@QueryParameter String username, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -93,14 +93,14 @@ public class ASoCCredentials extends UsernamePasswordCredentialsImpl {
 			return FormValidation.ok();
 		}
 		
-		public FormValidation doCheckPassword(@QueryParameter String password, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckPassword(@QueryParameter String password, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
 			return FormValidation.validateRequired(password);
 		}
 
-		public FormValidation doCheckAcceptInvalidCerts(@QueryParameter Boolean acceptInvalidCerts, @QueryParameter String username, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckAcceptInvalidCerts(@QueryParameter Boolean acceptInvalidCerts, @QueryParameter String username, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}

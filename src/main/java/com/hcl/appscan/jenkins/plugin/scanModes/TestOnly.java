@@ -9,7 +9,7 @@ package com.hcl.appscan.jenkins.plugin.scanModes;
 import com.hcl.appscan.jenkins.plugin.scanners.ScanDescriptor;
 import hudson.Extension;
 import hudson.Util;
-import hudson.model.ItemGroup;
+import hudson.model.Item;
 import hudson.util.FormValidation;
 import hudson.util.Secret;
 import hudson.util.VariableResolver;
@@ -112,7 +112,7 @@ public class TestOnly extends ScanMode {
             return TEST_ONLY;
         }
 
-        public FormValidation doCheckExploreDataTestScan(@QueryParameter String exploreDataTestScan, @AncestorInPath ItemGroup<?> context) {
+        public FormValidation doCheckExploreDataTestScan(@QueryParameter String exploreDataTestScan, @AncestorInPath Item context) {
             if (!ScanDescriptor.hasPermission(context)) {
                 return FormValidation.ok();
             }

@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 import hudson.model.Descriptor;
+import hudson.model.Item;
 import org.apache.wink.json4j.JSONException;
 
 import com.cloudbees.plugins.credentials.CredentialsProvider;
@@ -39,6 +40,10 @@ public class JenkinsAuthenticationProvider implements IAuthenticationProvider, S
 	private ASoCCredentials m_credentials;
         
 	public JenkinsAuthenticationProvider(String id, ItemGroup<?> context) throws Descriptor.FormException {
+		configureCredentials(id, context);
+	}
+
+	public JenkinsAuthenticationProvider(String id, Item context) throws Descriptor.FormException {
 		configureCredentials(id, context);
 	}
 	
@@ -122,17 +127,27 @@ public class JenkinsAuthenticationProvider implements IAuthenticationProvider, S
 		String keyId = m_credentials.getUsername();
 		return  keyId.trim().startsWith("local");
 	}
-	
+
 	public void configureCredentials(String id, ItemGroup<?> context) throws Descriptor.FormException {
-		List<ASoCCredentials> credentialsList = CredentialsProvider.lookupCredentialsInItemGroup(ASoCCredentials.class, context,
-				null, Collections.<DomainRequirement>emptyList());
-		for(ASoCCredentials creds : credentialsList) {
-			if(creds.getId().equals(id)) {
+		List<ASoCCredentials> credentialsList = CredentialsProvider.lookupCredentialsInItemGroup(
+				ASoCCredentials.class, context, null, Collections.<DomainRequirement>emptyList());
+		selectCredentials(id, credentialsList);
+	}
+
+	public void configureCredentials(String id, Item context) throws Descriptor.FormException {
+		List<ASoCCredentials> credentialsList = CredentialsProvider.lookupCredentialsInItem(
+				ASoCCredentials.class, context, null, Collections.<DomainRequirement>emptyList());
+		selectCredentials(id, credentialsList);
+	}
+
+	private void selectCredentials(String id, List<ASoCCredentials> credentialsList) throws Descriptor.FormException {
+		for (ASoCCredentials creds : credentialsList) {
+			if (creds.getId().equals(id)) {
 				m_credentials = creds;
 				return;
 			}
 		}
-		m_credentials = new ASoCCredentials("", "", "", "", "",false); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$ //$NON-NLS-4$
+		m_credentials = new ASoCCredentials("", "", "", "", "", false); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$ //$NON-NLS-4$
 	}
 
     	@Override

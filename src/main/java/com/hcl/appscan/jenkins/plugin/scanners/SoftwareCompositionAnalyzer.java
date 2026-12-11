@@ -14,7 +14,7 @@ import com.hcl.appscan.sdk.utils.ServiceUtil;
 import hudson.AbortException;
 import hudson.Extension;
 import hudson.RelativePath;
-import hudson.model.ItemGroup;
+import hudson.model.Item;
 import hudson.util.FormValidation;
 import hudson.util.VariableResolver;
 import org.apache.wink.json4j.JSONException;
@@ -76,7 +76,7 @@ public class SoftwareCompositionAnalyzer extends Scanner {
             return "Software Composition Analysis (SCA)";
         }
 
-        public FormValidation doCheckScanId(@QueryParameter String scanId, @RelativePath("..") @QueryParameter String application, @RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws JSONException, FormException {
+        public FormValidation doCheckScanId(@QueryParameter String scanId, @RelativePath("..") @QueryParameter String application, @RelativePath("..") @QueryParameter String credentials, @AncestorInPath Item context) throws JSONException, FormException {
             if (!hasPermission(context)) {
                 return FormValidation.ok();
             }
@@ -88,7 +88,7 @@ public class SoftwareCompositionAnalyzer extends Scanner {
             return FormValidation.validateRequired(scanId);
         }
 
-        public FormValidation doCheckTarget(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath ItemGroup<?> context) throws FormException {
+        public FormValidation doCheckTarget(@RelativePath("..") @QueryParameter String credentials, @AncestorInPath Item context) throws FormException {
             if (!hasPermission(context)) {
                 return FormValidation.ok();
             }

@@ -10,7 +10,7 @@ import com.hcl.appscan.jenkins.plugin.Messages;
 import com.hcl.appscan.jenkins.plugin.scanners.ScanDescriptor;
 import hudson.Extension;
 import hudson.Util;
-import hudson.model.ItemGroup;
+import hudson.model.Item;
 import hudson.util.FormValidation;
 import hudson.util.VariableResolver;
 import org.jenkinsci.Symbol;
@@ -117,7 +117,7 @@ public class PostmanCollection extends ScanMode {
             return POSTMAN_COLLECTION;
         }
 
-        public FormValidation doCheckAdditionalDomains(@QueryParameter String additionalDomains, @AncestorInPath ItemGroup<?> context) {
+        public FormValidation doCheckAdditionalDomains(@QueryParameter String additionalDomains, @AncestorInPath Item context) {
             if (!ScanDescriptor.hasPermission(context)) {
                 return FormValidation.ok();
             }
@@ -134,28 +134,28 @@ public class PostmanCollection extends ScanMode {
             return required ? FormValidation.validateRequired(fileName) : FormValidation.ok();
         }
 
-        public FormValidation doCheckPostmanCollectionFile(@QueryParameter String postmanCollectionFile, @AncestorInPath ItemGroup<?> context) {
+        public FormValidation doCheckPostmanCollectionFile(@QueryParameter String postmanCollectionFile, @AncestorInPath Item context) {
             if (!ScanDescriptor.hasPermission(context)) {
                 return FormValidation.ok();
             }
             return validateFileExtension(postmanCollectionFile, ".json", true);
         }
 
-        public FormValidation doCheckEnvironmentalVariablesFile(@QueryParameter String environmentalVariablesFile, @AncestorInPath ItemGroup<?> context) {
+        public FormValidation doCheckEnvironmentalVariablesFile(@QueryParameter String environmentalVariablesFile, @AncestorInPath Item context) {
             if (!ScanDescriptor.hasPermission(context)) {
                 return FormValidation.ok();
             }
             return validateFileExtension(environmentalVariablesFile, ".json", false);
         }
 
-        public FormValidation doCheckGlobalVariablesFile(@QueryParameter String globalVariablesFile, @AncestorInPath ItemGroup<?> context) {
+        public FormValidation doCheckGlobalVariablesFile(@QueryParameter String globalVariablesFile, @AncestorInPath Item context) {
             if (!ScanDescriptor.hasPermission(context)) {
                 return FormValidation.ok();
             }
             return validateFileExtension(globalVariablesFile, ".json", false);
         }
 
-        public FormValidation doCheckAdditionalFiles(@QueryParameter String additionalFiles, @AncestorInPath ItemGroup<?> context) {
+        public FormValidation doCheckAdditionalFiles(@QueryParameter String additionalFiles, @AncestorInPath Item context) {
             if (!ScanDescriptor.hasPermission(context)) {
                 return FormValidation.ok();
             }

@@ -678,7 +678,7 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 
 		@RequirePOST
 		public ListBoxModel doFillTestPolicyItems(@QueryParameter String credentials,
-				@AncestorInPath ItemGroup<?> context) throws FormException { // $NON-NLS-1$
+				@AncestorInPath Item context) throws FormException { // $NON-NLS-1$
 			ListBoxModel model = new ListBoxModel();
 			if (!ScanDescriptor.hasPermission(context)) {
 				return model;
@@ -720,7 +720,7 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 
 		@RequirePOST
 		public ListBoxModel doFillAgentItems(@QueryParameter String credentials,
-				@AncestorInPath ItemGroup<?> context) throws FormException { // $NON-NLS-1$
+				@AncestorInPath Item context) throws FormException { // $NON-NLS-1$
 			ListBoxModel model = new ListBoxModel();
 			if (!ScanDescriptor.hasPermission(context)) {
 				return model;
@@ -752,7 +752,7 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 
 		@RequirePOST
 		public FormValidation doCheckCredentials(@QueryParameter String credentials,
-				@AncestorInPath ItemGroup<?> context) throws FormException {
+				@AncestorInPath Item context) throws FormException {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -767,7 +767,7 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 		}
 
 		@RequirePOST
-		public FormValidation doCheckTemplate(@QueryParameter String template, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckTemplate(@QueryParameter String template, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -775,7 +775,7 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 		}
 		
 		@RequirePOST
-		public FormValidation doCheckFolder(@QueryParameter String folder, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckFolder(@QueryParameter String folder, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -783,7 +783,7 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 		}
 		
 		@RequirePOST
-		public FormValidation doCheckTestPolicy(@QueryParameter String testPolicy, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckTestPolicy(@QueryParameter String testPolicy, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
@@ -791,7 +791,7 @@ public class AppScanEnterpriseBuildStep extends Builder implements SimpleBuildSt
 		}
 		
 		@RequirePOST
-		public FormValidation doCheckJobName(@QueryParameter String jobName, @AncestorInPath ItemGroup<?> context) {
+		public FormValidation doCheckJobName(@QueryParameter String jobName, @AncestorInPath Item context) {
 			if (!ScanDescriptor.hasPermission(context)) {
 				return FormValidation.ok();
 			}
