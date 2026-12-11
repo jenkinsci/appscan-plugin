@@ -2,7 +2,7 @@ CHANGELOG
 =========
 1.8.6 (December, 2026)
 ------
-- Security updates.
+- Bug fixes.
 
 1.8.5 (October, 2026)
 ------
