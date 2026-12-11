@@ -1,5 +1,9 @@
 CHANGELOG
 =========
+1.8.6 (December, 2026)
+------
+- Bug fixes.
+
 1.8.5 (October, 2026)
 ------
 - Removal of per-scan email notification feature for both HCL AppScan on Cloud and AppScan 360°.
