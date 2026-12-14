@@ -2,13 +2,14 @@
 Notices and Information
 -----------------------
 --------------------------
-HCL AppScan Jenkins v1.8.5
+HCL AppScan Jenkins v1.8.6
 --------------------------
 
 ======
 DETAIL
 ======
 Note: generic licenses are marked with (*)
+Note: missing copyright references are marked with (*)
 ***********************************************************
 1. Library: appscan.sdk-1.1.13.jar Product: AppScan Jenkins
 ***********************************************************
@@ -22,42 +23,74 @@ License Text Under Appendix
 
 
 
-************************************************************
-2. Library: bcpkix-jdk18on-1.86.jar Product: AppScan Jenkins
-************************************************************
-========
-LICENSES
-========
-Licensed under Bouncy Castle License
-License terms can be found at: https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.86/bcpkix-jdk18on-1.86.pom
-
-License Text Under Appendix
-
-
+==========
+COPYRIGHTS
+==========
+(*) The copyright for this library is unknown
 
 ************************************************************
-3. Library: bcprov-jdk18on-1.86.jar Product: AppScan Jenkins
+2. Library: bcpkix-jdk18on-1.87.jar Product: AppScan Jenkins
 ************************************************************
 ========
 LICENSES
 ========
 Licensed under Bouncy Castle License
-License terms can be found at: https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.pom
+License terms can be found at: https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.87/bcpkix-jdk18on-1.87.pom
 
 License Text Under Appendix
 
 
 
+==========
+COPYRIGHTS
+==========
+Copyrighted under Copyright 2000-2026 The Legion of the Bouncy Castle Inc
+Copyright terms can be found at: https://index.mend.io/gri/app/reader/resource/content/asString/b2ab39a0-78f7-4bd8-bec0-d586f085be95
+
+
+
+
 ************************************************************
-4. Library: bcutil-jdk18on-1.86.jar Product: AppScan Jenkins
+3. Library: bcprov-jdk18on-1.87.jar Product: AppScan Jenkins
 ************************************************************
 ========
 LICENSES
 ========
 Licensed under Bouncy Castle License
-License terms can be found at: https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.86/bcutil-jdk18on-1.86.pom
+License terms can be found at: https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.pom
 
 License Text Under Appendix
+
+
+
+==========
+COPYRIGHTS
+==========
+Copyrighted under Copyright 2000-2026 The Legion of the Bouncy Castle Inc
+Copyright terms can be found at: https://index.mend.io/gri/app/reader/resource/content/asString/3edceaff-e3c3-4224-9fc8-6fef0a94a745
+
+
+
+
+************************************************************
+4. Library: bcutil-jdk18on-1.87.jar Product: AppScan Jenkins
+************************************************************
+========
+LICENSES
+========
+Licensed under Bouncy Castle License
+License terms can be found at: https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.87/bcutil-jdk18on-1.87.pom
+
+License Text Under Appendix
+
+
+
+==========
+COPYRIGHTS
+==========
+Copyrighted under Copyright 2000-2026 The Legion of the Bouncy Castle Inc
+Copyright terms can be found at: https://index.mend.io/gri/app/reader/resource/content/asString/50e46e41-3e49-49b5-b5d4-18cc0c89c1e1
+
 
 
 
@@ -74,17 +107,43 @@ License Text Under Appendix
 
 
 
+==========
+COPYRIGHTS
+==========
+Copyrighted under Copyright 2016-2021 CloudBees, Inc
+Copyright terms can be found at: https://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/bouncycastle-api/2.30.1.80-256.vf98926042a_9b_/bouncycastle-api-2.30.1.80-256.vf98926042a_9b_.pom
+
+
+
+
 *************************************************************
-6. Library: commons-codec-1.17.1.jar Product: AppScan Jenkins
+6. Library: commons-codec-1.23.0.jar Product: AppScan Jenkins
 *************************************************************
 ========
 LICENSES
 ========
 Licensed under Apache 2.0
-License terms can be found at: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.pom
+License terms can be found at: https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.23.0/commons-codec-1.23.0.pom
 
 License Text Under Appendix
 
+
+
+==========
+COPYRIGHTS
+==========
+--------------------
+Copyright 1 out of 2
+--------------------
+Copyrighted under Copyright The Apache Software Foundation
+Copyright terms can be found at: https://commons.apache.org/proper/commons-codec/
+
+
+--------------------
+Copyright 2 out of 2
+--------------------
+Copyrighted under Copyright 2002-2026 The Apache Software Foundation
+Copyright terms can be found at: https://index.mend.io/gri/app/reader/resource/content/asString/b820d509-eac2-462a-a5aa-109ab4a2cf40
 
 
 ****************************************************************
@@ -97,6 +156,15 @@ Licensed under Apache 2.0
 License terms can be found at: https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.26.1/commons-compress-1.26.1.pom
 
 License Text Under Appendix
+
+
+
+==========
+COPYRIGHTS
+==========
+Copyrighted under Copyright The Apache Software Foundation
+Copyright terms can be found at: https://commons.apache.org/proper/commons-compress/
+
 
 
 
@@ -113,6 +181,15 @@ License Text Under Appendix
 
 
 
+==========
+COPYRIGHTS
+==========
+Copyrighted under Copyright The Apache Software Foundation
+Copyright terms can be found at: https://commons.apache.org/proper/commons-io/
+
+
+
+
 *************************************************************
 9. Library: commons-lang3-3.14.0.jar Product: AppScan Jenkins
 *************************************************************
@@ -123,6 +200,15 @@ Licensed under Apache 2.0
 License terms can be found at: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.pom
 
 License Text Under Appendix
+
+
+
+==========
+COPYRIGHTS
+==========
+Copyrighted under Copyright The Apache Software Foundation
+Copyright terms can be found at: https://commons.apache.org/proper/commons-lang/
+
 
 
 
@@ -139,6 +225,15 @@ License Text Under Appendix
 
 
 
+==========
+COPYRIGHTS
+==========
+Copyrighted under Copyright 2011-2015 CloudBees, Inc
+Copyright terms can be found at: https://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/credentials/1405.vb_cda_74a_f8974/credentials-1405.vb_cda_74a_f8974.pom
+
+
+
+
 *******************************************************************
 11. Library: structs-338.v848422169819.jar Product: AppScan Jenkins
 *******************************************************************
@@ -152,6 +247,11 @@ License Text Under Appendix
 
 
 
+==========
+COPYRIGHTS
+==========
+(*) The copyright for this library is unknown
+
 *********************************************************
 12. Library: wink-json4j-1.4.jar Product: AppScan Jenkins
 *********************************************************
@@ -162,6 +262,15 @@ Licensed under Apache 2.0
 License terms can be found at: https://repo.maven.apache.org/maven2/org/apache/wink/wink-json4j/1.4/wink-json4j-1.4.pom
 
 License Text Under Appendix
+
+
+
+==========
+COPYRIGHTS
+==========
+Copyrighted under Copyright The Apache Software Foundation
+Copyright terms can be found at: null(*) Cannot be established
+
 
 
 
